@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  body {
+    @apply bg-ink-950 text-cream font-display;
+    font-feature-settings: "ss01", "ss02";
+  }
+
+  /* Sélection de texte */
+  ::selection {
+    @apply bg-blood text-cream;
+  }
+
+  /* Scrollbar customisée */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-ink-950;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-ink-700;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-ink-600;
+  }
+}
+
+@layer components {
+  /* Boutons */
+  .btn-primary {
+    @apply inline-flex items-center justify-center bg-blood hover:bg-blood-dark text-cream font-medium px-6 py-3 transition-all duration-300 tracking-wide uppercase text-sm;
+  }
+  
+  .btn-ghost {
+    @apply inline-flex items-center justify-center border border-cream/20 hover:border-cream/60 text-cream font-medium px-6 py-3 transition-all duration-300 tracking-wide uppercase text-sm hover:bg-cream/5;
+  }
+
+  /* Inputs éditoriaux */
+  .input-field {
+    @apply w-full bg-transparent border-b border-cream/20 text-cream px-0 py-3 focus:outline-none focus:border-blood transition-colors duration-300 placeholder:text-cream-muted;
+  }
+
+  /* Tag / chip */
+  .tag {
+    @apply inline-block border border-cream/20 px-3 py-1 text-xs uppercase tracking-widest text-cream-dim;
+  }
+
+  /* Numéro éditorial style "N°01" */
+  .editorial-number {
+    @apply font-mono text-xs text-ocre tracking-widest;
+  }
+
+  /* Texte éditorial avec tiret */
+  .editorial-prefix::before {
+    content: "—";
+    @apply mr-3 text-blood;
+  }
+  
+  /* Effet grain de pellicule */
+  .grain {
+    position: relative;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.06;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  /* Display titre éditorial massif */
+  .heading-display {
+    @apply font-display font-bold tracking-tightest leading-[0.9];
+  }
+  
+  /* Texte serif italique pour accents */
+  .accent-serif {
+    @apply font-serif italic font-light;
+  }
+}
