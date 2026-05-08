@@ -21,7 +21,7 @@ const RatingInput = ({ value, onChange, max = 5 }) => {
     <div>
       <div className="flex items-baseline justify-between mb-3">
         <label className="font-mono text-xs text-cream-muted tracking-widest uppercase">
-          Note
+          Note sur Allociné
         </label>
         <span className="font-mono text-xs text-cream-muted">
           Sur {max} · décimales acceptées

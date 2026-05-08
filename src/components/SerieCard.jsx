@@ -75,11 +75,6 @@ const SerieCard = ({ serie, index = 0 }) => {
         {/* Overlay au hover */}
         <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/40 to-transparent opacity-60 group-hover:opacity-90 transition-opacity duration-500" />
 
-        {/* Numéro éditorial */}
-        <div className="absolute top-4 left-4 font-mono text-xs text-cream tracking-widest opacity-80">
-          N°{number}
-        </div>
-
         {/* Note */}
         {serie.note != null && serie.note !== "" && (
           <div className="absolute top-4 right-4 bg-ink-950/80 backdrop-blur-sm border border-cream/20 px-2.5 py-1">
